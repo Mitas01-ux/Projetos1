@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VM Salon Beauty — Tela Principal</title>
+  <style>
+    :root {
+      --gold:#c39b77;
+      --bg:#0e0e0f;
+      --bg2:#161618;
+      --card:#1d1e22;
+      --text:#eaeaea;
+      --muted:#9a9aa0;
+      --accent:#f39c12;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, "Helvetica Neue", Arial;
+      background: linear-gradient(135deg, var(--bg), #1b1b1c);
+      color: var(--text);
+    }
+    header {
+      padding: 18px 20px;
+      background: #0b0b0c;
+      border-bottom: 1px solid #222;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    header h1 { margin: 0; color: var(--gold); font-size: 1.25rem; letter-spacing: .5px; }
+    header .brand { display:flex; align-items:center; gap:10px; }
+    header .brand .dot { width:10px; height:10px; border-radius:50%; background: var(--gold); }
+    nav {
+      display:flex; gap:14px; padding:10px 20px; background: var(--bg2); border-bottom:1px solid #1f2023;
+    }
+    nav a {
+      color: var(--text); text-decoration:none; font-weight:600; padding:8px 10px; border-radius:8px;
+    }
+    nav a:hover { background:#212226; }
+    .container { max-width: 1160px; margin: 0 auto; padding: 22px; }
+    .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap:18px; }
+    .card {
+      background: var(--card); border:1px solid #26272b; padding:18px; border-radius:14px;
+      box-shadow: 0 6px 30px rgba(0,0,0,0.25);
+    }
+    .card h3 { margin: 0 0 8px; color: var(--gold); }
+    .kpi { font-size: 1.3rem; font-weight: 700; }
+    .muted { color: var(--muted); font-size:.9rem; }
+    .banner {
+      background:url('https://images.unsplash.com/photo-1600431521340-491eca880813?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      min-height: 200px; border-radius:16px; display:flex; align-items:center; justify-content:center;
+      border:1px solid #26272b; margin-bottom:20px;
+    }
+    .banner h2 {
+      background: rgba(0,0,0,.55); color: var(--gold); padding:14px 18px; border-radius:10px; letter-spacing:.6px;
+    }
+    .btn {
+      display:inline-block; background: var(--accent); color:#141414; border:none; font-weight:800;
+      padding:10px 14px; border-radius:10px; cursor:pointer; text-decoration:none;
+    }
+    .btn:hover { filter: brightness(1.05); }
+    .row { display:flex; gap:18px; flex-wrap:wrap; }
+    .col { flex:1 1 320px; }
+    input, select, textarea {
+      width:100%; padding:10px 12px; border-radius:10px; border:1px solid #2a2b30; background:#151517; color:var(--text);
+    }
+    label { display:block; margin:8px 0 6px; font-weight:700; color:var(--muted); }
+    .tip { font-size:.92rem; color:var(--muted); margin-top:6px; }
+    footer { text-align:center; color:var(--muted); padding:28px 10px; }
+    .badge { padding:3px 8px; border-radius:999px; border:1px solid #2a2b30; }
+    .ok { color:#8bd38b; }
+    .warn { color:#ffd479; }
+    .danger { color:#ff7b7b; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="dot"></div>
+      <h1>VM Salon Beauty — Painel</h1>
+    </div>
+    <div class="badge">v1.0 • Tela principal</div>
+  </header>
+
+  <nav>
+    <a href="#inicio">Início</a>
+    <a href="#servicos">Serviços</a>
+    <a href="#financeiro">Financeiro</a>
+    <a href="#estoque">Estoque</a>
+    <a href="#assistente-ia">Assistente IA</a>
+  </nav>
+
+  <div class="container">
+    <div class="banner">
+      <h2>Excelência em cor, tratamento e experiência ✨</h2>
+    </div>
+
+    <section id="inicio" class="grid">
+      <div class="card">
+        <h3>💰 Entradas (hoje)</h3>
+        <div class="kpi" id="kpi-entradas">R$ 0,00</div>
+        <div class="muted">Meta diária: R$ 1.200</div>
+      </div>
+      <div class="card">
+        <h3>📤 Saídas (hoje)</h3>
+        <div class="kpi" id="kpi-saidas">R$ 0,00</div>
+        <div class="muted">Inclui insumos e taxas</div>
+      </div>
+      <div class="card">
+        <h3>📊 Lucro Estimado</h3>
+        <div class="kpi" id="kpi-lucro">R$ 0,00</div>
+        <div class="muted">Atualiza conforme as simulações</div>
+      </div>
+      <div class="card">
+        <h3>⚠️ Alertas de Estoque</h3>
+        <div class="muted" id="estoque-alertas">Sem alertas — estoque ok.</div>
+      </div>
+    </section>
+
+    <section id="servicos" class="row" style="margin-top:20px;">
+      <div class="col">
+        <div class="card">
+          <h3>Simular Serviço</h3>
+          <label>Serviço</label>
+          <select id="srv">
+            <option value="mechas">Mechas & Cores</option>
+            <option value="tratamento">Tratamento Capilar</option>
+            <option value="corte">Corte</option>
+            <option value="make">Maquiagem</option>
+          </select>
+          <label>Preço (R$)</label>
+          <input id="preco" type="number" step="0.01" placeholder="Ex.: 780" />
+          <label>Parcelas no cartão</label>
+          <select id="parcelas">
+            <option value="1">1x</option>
+            <option value="2">2x</option>
+            <option value="3">3x</option>
+            <option value="4">4x</option>
+            <option value="5">5x</option>
+          </select>
+          <label>Comissão do profissional (%)</label>
+          <input id="comissao" type="number" step="1" value="40" />
+          <div class="tip">Taxa padrão embutida 7.82% (pode ajustar no código).</div>
+          <br/>
+          <button class="btn" onclick="simular()">Calcular líquido</button>
+          <div class="tip" id="simulacao"></div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card">
+          <h3>Recomendação de Preço (IA local)</h3>
+          <p class="muted">Sugestão baseada em regras: custo, taxa, comissão e margem mínima de 20%.</p>
+          <label>Custo estimado do serviço (R$)</label>
+          <input id="custo" type="number" step="0.01" placeholder="Ex.: 120" />
+          <label>Margem alvo (%)</label>
+          <input id="margem" type="number" step="1" value="25" />
+          <button class="btn" onclick="recomendar()">Sugerir preço</button>
+          <div class="tip" id="recomendacao"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="assistente-ia" style="margin-top:20px;">
+      <div class="card">
+        <h3>Assistente IA — CFO & Estoque (local)</h3>
+        <p class="muted">Este assistente usa **regras locais** (sem internet) para dar conselhos rápidos. Integração com LLM (nuvem) pode ser ativada depois.</p>
+        <div class="row">
+          <div class="col">
+            <label>Pergunta</label>
+            <textarea id="pergunta" rows="4" placeholder="Ex: Como distribuir o faturamento de hoje entre salários, estoque e reinvestimento?"></textarea>
+          </div>
+          <div class="col">
+            <label>Contexto rápido (opcional)</label>
+            <textarea id="contexto" rows="4" placeholder="Ex: Meta de margem 25%, comissão 40%, taxa 7.82%, estoque crítico: pó descolorante."></textarea>
+          </div>
+        </div>
+        <br/>
+        <button class="btn" onclick="assistenteLocal()">Obter orientação</button>
+        <div id="resp-ia" class="tip" style="margin-top:10px;"></div>
+      </div>
+    </section>
+
+    <footer>
+      © 2025 VM Salon Beauty — Base inicial. Desenvolvido por Maycon com mentoria.
+    </footer>
+  </div>
+
+  <script src="static/js/ia_local.js"></script>
+  <script>
+    function fmt(n){ return n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}); }
+
+    function simular(){
+      const preco = parseFloat(document.getElementById('preco').value || '0');
+      const parcelas = parseInt(document.getElementById('parcelas').value || '1');
+      const comissao = parseFloat(document.getElementById('comissao').value || '40');
+      const taxa = 0.0782 + (parcelas>1 ? (parcelas-1)*0.005 : 0); // exemplo: +0.5% por parcela adicional
+      const liquido = preco * (1 - taxa) * (1 - comissao/100);
+      const prof = preco * (comissao/100);
+      const taxaR = preco * taxa;
+      const salão = preco - prof - taxaR;
+
+      document.getElementById('kpi-entradas').innerText = fmt(preco);
+      document.getElementById('kpi-saidas').innerText = fmt(taxaR);
+      document.getElementById('kpi-lucro').innerText = fmt(liquido);
+      document.getElementById('simulacao').innerHTML = `
+        Liquído do salão: <b>${fmt(salão)}</b><br/>
+        Comissão profissional: <b>${fmt(prof)}</b><br/>
+        Taxas cart&atilde;o: <b>${fmt(taxaR)}</b><br/>
+      `;
+    }
+
+    function recomendar(){
+      const custo = parseFloat(document.getElementById('custo').value || '0');
+      const margem = parseFloat(document.getElementById('margem').value || '25');
+      const taxa = 0.0782; // padrão
+      const comissao = 0.40; // 40%
+      // preço alvo = custo + taxas + comissão + margem
+      const precoSugerido = (custo / (1 - taxa - comissao - (margem/100)));
+      document.getElementById('recomendacao').innerHTML = `Preço sugerido mínimo: <b>${fmt(precoSugerido)}</b> (considerando taxa ${(taxa*100).toFixed(2)}% e comissão ${(comissao*100).toFixed(0)}%)`;
+    }
+  </script>
+</body>
+</html>
